@@ -17,7 +17,15 @@ const searchHotelByGeoCodeAndAvailableDates = async (req,res,retries = 3, delay 
            ],
         "limit": 30
   }
-  
+  let starRatings = [3.5,4.0, 4.5, 5.0]
+  if(hotelrating && hotelrating !== 0)
+  {
+    let starRating = parseFloat((parseFloat(hotelrating, 10)).toFixed(1));
+    console.log('starRating IS...',starRating)
+    starRatings = [starRating]
+    req_data = {...req_data,"starRating":starRatings}
+  }
+  console.log('request data...',req_data)
       // Load the exact same Master Key from your .env file
   
     let hotel_api_key = apputil.decrypt(process.env.HOTEL_API_KEY,"aes-256-gcm")
@@ -49,15 +57,16 @@ const searchHotelByGeoCodeAndAvailableDates = async (req,res,retries = 3, delay 
          let hotelResults = await hotelResultFilterService.
             prepareHotelDetails(JSON.parse(search_result));
 
-      if(hotelResults)
+      if(hotelResults && hotelResults.length>0)
       {
        // console.log('Json string....', JSON.stringify(search_result))
         res.writeHead(200, { 'Content-Type': 'application/json' }); 
         res.write(JSON.stringify(hotelResults));
       }else{
+        let error_data = {searchMessage: "No hotels available for your search criteria above."}
         console.log('No results available');
         res.writeHead(200, { 'Content-Type': 'application/json' }); 
-        res.write("No hotels available for your search criteria above.");
+        res.write(JSON.stringify(error_data));
       }
     }
         

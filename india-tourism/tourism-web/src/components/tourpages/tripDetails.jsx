@@ -153,11 +153,11 @@ import {
                  </Grid>
                  </Grid>
                  <Grid 
-  container 
-  columnSpacing={1}
-  justifyContent="center"  /* Centers horizontally */
-  alignItems="center"      /* Centers vertically */
-   >
+                  container 
+                  columnSpacing={1}
+                  justifyContent="center"  /* Centers horizontally */
+                  alignItems="center"      /* Centers vertically */
+                  >
                      <Grid item xs={6}>
             <Typography variant="body2" style={{ color: '#FFFFFF' }}>
                           This tour is operated by :- <strong>{tourDetails.tourManagerName}</strong>
@@ -334,17 +334,7 @@ import {
                       }
                     </Grid>
                      
-                     {/* <Grid item xs={6}>
-                           <Image
-                                    style={{
-                                  borderColor: 'red',
-                                  borderWidth: 0,
-                                  height: 40,
-                                  width: 40,
-                                }}
-                                    source={plus} id="add" 
-                                    />
-                    </Grid> */}
+                     
                   </Grid>
                  
                   <div className = "center-container" style={{
@@ -352,11 +342,11 @@ import {
                     margin: "auto",
                   }}>
             {
-              showReview ? 
+              showReview && 
                 <OperatorReviews isOpen={showReview} onClose={() => setShowReview(false)} 
                 tourManagerId={tourDetails.tourManagerId} 
                 tourManagerName = {tourDetails.tourManagerName}
-                />:<div/>
+                />
             }        
        
         <div className="button-container">
@@ -383,21 +373,15 @@ import {
          </div>
       
         </div> 
-        
-           
-
-                    {notification &&
+          {notification &&
                                 <div style={{position: 'fixed', top:70,right:0}} >    
                                 <SideBarNotification/> 
                              </div> 
                     }
             </div>
-                            }
-                     
-        </div>
-        
-       
-    );
+           }
+       </div>
+     );
   }
 
   export default TripDetails;

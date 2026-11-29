@@ -80,7 +80,9 @@ const SearchBar = ({access_token, dataList,prepareSearchData}) =>{
     const starRatings=[{value:3.5,label:3.5},
     {value:4.0,label:4.0},
     {value:4.5,label:4.5},
-    {value:5,label:5}];
+    {value:5,label:5},
+    {value:0, label:''}
+  ];
    // 3. Handle change event when an option is selected
   const handleDestChange = (selectedOption) => {
       if (selectedOption) {
@@ -278,11 +280,7 @@ const customStyles = {
            styles={customStyles}
          />
        </div>
-         <div class="field-group">
-           <button type="submit" 
-                       class="button" 
-                       >My Transit Options</button>
-      </div>
+        
        {/* <div className="row-2">
 
        </div> */}

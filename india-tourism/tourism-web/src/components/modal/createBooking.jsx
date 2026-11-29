@@ -195,7 +195,8 @@ useEffect(()=>{
       <div className={deviceType === 'mobile' ? "modal-content-mobile" : "modal-content-mobile"}>
         <div>
             {displayErrorDialog &&
-        (<Dialog
+        (
+        <Dialog
         open={dialogOpen}
         onClose={handleClickOpenOrClose}
         aria-labelledby="dialog-title"
@@ -217,7 +218,9 @@ useEffect(()=>{
           {dialogOpen &&(
           <img src={failure_animation} alt="" width="40" height="40"/>)}
         </DialogActions>
-      </Dialog>)}
+      </Dialog>
+    )
+    }
     
              <TableContainer sx={{boxShadow: 'none'}}>
                 
@@ -393,8 +396,8 @@ useEffect(()=>{
           <div className='submit-container'>
         <button onClick={addTourist} class="button">Add Tourist</button>
         </div>
-        </div>
-       </div>
+      </div>
+      </div>
        
       </div>
     </div>

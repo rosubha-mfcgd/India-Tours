@@ -26,3 +26,97 @@ Sun Nov 22 2026 19:59:36 GMT-0500 (Eastern Standard Time): TokenExpiredError: jw
     at next (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\router\lib\route.js:157:13)
     at Route.dispatch (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\router\lib\route.js:117:3)
     at handle (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\router\index.js:435:11)
+Fri Nov 27 2026 20:35:21 GMT-0500 (Eastern Standard Time): ReferenceError: await is not defined
+    at C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\services\HotelResultFilterService.js:21:51
+    at Array.map (<anonymous>)
+    at HotelResultFilterService.prepareHotelDetails (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\services\HotelResultFilterService.js:19:27)
+    at searchHotelByGeoCodeAndAvailableDates (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\controller\searchHotel.js:50:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+Fri Nov 27 2026 20:37:19 GMT-0500 (Eastern Standard Time): ReferenceError: prepareRoomsAndOffersByHotelId is not defined
+    at C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\services\HotelResultFilterService.js:21:51
+    at Array.map (<anonymous>)
+    at HotelResultFilterService.prepareHotelDetails (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\services\HotelResultFilterService.js:19:27)
+    at searchHotelByGeoCodeAndAvailableDates (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\controller\searchHotel.js:50:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+Fri Nov 27 2026 21:17:57 GMT-0500 (Eastern Standard Time): ReferenceError: prepareRoomsAndOffersByHotelId is not defined
+    at C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\services\HotelResultFilterService.js:21:51
+    at Array.map (<anonymous>)
+    at HotelResultFilterService.prepareHotelDetails (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\services\HotelResultFilterService.js:19:27)
+    at searchHotelByGeoCodeAndAvailableDates (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\controller\searchHotel.js:50:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+Fri Nov 27 2026 21:23:06 GMT-0500 (Eastern Standard Time): TypeError: hotelResult.push is not a function
+    at C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\services\HotelResultFilterService.js:25:37
+    at Array.map (<anonymous>)
+    at HotelResultFilterService.prepareHotelDetails (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\services\HotelResultFilterService.js:19:27)
+    at searchHotelByGeoCodeAndAvailableDates (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\controller\searchHotel.js:50:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+Fri Nov 27 2026 21:48:14 GMT-0500 (Eastern Standard Time): TypeError: hotelResult.push is not a function
+    at C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\services\HotelResultFilterService.js:25:37
+    at Array.map (<anonymous>)
+    at HotelResultFilterService.prepareHotelDetails (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\services\HotelResultFilterService.js:19:27)
+    at searchHotelByGeoCodeAndAvailableDates (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\controller\searchHotel.js:50:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+Fri Nov 27 2026 22:16:10 GMT-0500 (Eastern Standard Time): TokenExpiredError: jwt expired
+    at C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\jsonwebtoken\verify.js:190:21
+    at getSecret (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\jsonwebtoken\verify.js:97:14)
+    at module.exports [as verify] (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\jsonwebtoken\verify.js:101:10)
+    at verifyJsonWebTokenSignature (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\middlewares\userAuth.js:111:18)
+    at validateToken (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\middlewares\userAuth.js:78:5)
+    at checkRequestAuthenticated (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\middlewares\userAuth.js:71:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+Fri Nov 27 2026 22:49:48 GMT-0500 (Eastern Standard Time): TokenExpiredError: jwt expired
+    at C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\jsonwebtoken\verify.js:190:21
+    at getSecret (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\jsonwebtoken\verify.js:97:14)
+    at module.exports [as verify] (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\jsonwebtoken\verify.js:101:10)
+    at verifyJsonWebTokenSignature (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\middlewares\userAuth.js:111:18)
+    at validateToken (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\middlewares\userAuth.js:78:5)
+    at checkRequestAuthenticated (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\middlewares\userAuth.js:71:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+Sat Nov 28 2026 12:56:56 GMT-0500 (Eastern Standard Time): TokenExpiredError: jwt expired
+    at C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\jsonwebtoken\verify.js:190:21
+    at getSecret (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\jsonwebtoken\verify.js:97:14)
+    at module.exports [as verify] (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\jsonwebtoken\verify.js:101:10)
+    at verifyJsonWebTokenSignature (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\middlewares\userAuth.js:111:18)
+    at validateToken (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\middlewares\userAuth.js:78:5)
+    at checkRequestAuthenticated (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\middlewares\userAuth.js:71:9)
+    at Layer.handleRequest (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\router\lib\layer.js:152:17)
+    at next (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\router\lib\route.js:157:13)
+    at Route.dispatch (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\router\lib\route.js:117:3)
+    at handle (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\router\index.js:435:11)
+Sat Nov 28 2026 13:35:47 GMT-0500 (Eastern Standard Time): TokenExpiredError: jwt expired
+    at C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\jsonwebtoken\verify.js:190:21
+    at getSecret (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\jsonwebtoken\verify.js:97:14)
+    at module.exports [as verify] (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\jsonwebtoken\verify.js:101:10)
+    at verifyJsonWebTokenSignature (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\middlewares\userAuth.js:111:18)
+    at validateToken (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\middlewares\userAuth.js:78:5)
+    at checkRequestAuthenticated (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\middlewares\userAuth.js:71:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+Sat Nov 28 2026 13:56:12 GMT-0500 (Eastern Standard Time): TokenExpiredError: jwt expired
+    at C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\jsonwebtoken\verify.js:190:21
+    at getSecret (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\jsonwebtoken\verify.js:97:14)
+    at module.exports [as verify] (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\jsonwebtoken\verify.js:101:10)
+    at verifyJsonWebTokenSignature (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\middlewares\userAuth.js:111:18)
+    at validateToken (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\middlewares\userAuth.js:78:5)
+    at checkRequestAuthenticated (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\middlewares\userAuth.js:71:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+Sat Nov 28 2026 14:06:08 GMT-0500 (Eastern Standard Time): TypeError: Cannot read properties of undefined (reading 'length')
+    at C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\services\HotelResultFilterService.js:27:78
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async Promise.all (index 0)
+    at async HotelResultFilterService.prepareHotelDetails (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\services\HotelResultFilterService.js:19:43)
+    at async searchHotelByGeoCodeAndAvailableDates (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\controller\searchHotel.js:49:29)
+Sat Nov 28 2026 14:09:35 GMT-0500 (Eastern Standard Time): TypeError: hotelSearchResultData.filter(...).flatmap is not a function
+    at HotelResultFilterService.getRoomsAndOffersByHotelId (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\services\HotelResultFilterService.js:56:15)
+    at C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\services\HotelResultFilterService.js:23:46
+    at Array.map (<anonymous>)
+    at HotelResultFilterService.prepareHotelDetails (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\services\HotelResultFilterService.js:20:39)
+    at searchHotelByGeoCodeAndAvailableDates (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\controller\searchHotel.js:50:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+Sun Nov 29 2026 14:26:37 GMT-0500 (Eastern Standard Time): TokenExpiredError: jwt expired
+    at C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\jsonwebtoken\verify.js:190:21
+    at getSecret (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\jsonwebtoken\verify.js:97:14)
+    at module.exports [as verify] (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\jsonwebtoken\verify.js:101:10)
+    at verifyJsonWebTokenSignature (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\middlewares\userAuth.js:111:18)
+    at validateToken (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\middlewares\userAuth.js:78:5)
+    at checkRequestAuthenticated (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\src\middlewares\userAuth.js:71:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
