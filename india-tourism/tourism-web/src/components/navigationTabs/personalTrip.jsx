@@ -85,7 +85,7 @@ const PersonalTrip = ({access_token,setShowCategories,cityList}) =>{
         }
         //Filter by price
         const filterByPrice = (hotelList) =>{
-         
+         console.log('Filter by Price...')
         }
 
         const backToSearch = () =>{
@@ -190,6 +190,7 @@ const PersonalTrip = ({access_token,setShowCategories,cityList}) =>{
                     setLoading(false);
                     //setShowSearchBar(false);
                     setSearchMessage(hotelsearchResult.searchMessage);
+                    
                  }
                 
               };
@@ -296,6 +297,9 @@ const PersonalTrip = ({access_token,setShowCategories,cityList}) =>{
                 Rooms available - {item.roomcount}
               </Typography>
               </CardContent>
+              <button type="submit" className="button"  
+                style={{ cursor: 'pointer',backgroundColor: '#8a77f8ff',color:'#0c0c0fff'}}>
+                        Click to View</button>
               </Card>
                       
               </div>
