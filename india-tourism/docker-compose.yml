@@ -2,6 +2,7 @@ name: mitram-app
 include:
   - ./tourism-web/docker-compose.dev.yml
   - ./server/docker-compose.dev.yml
+  - ./mitram-tourism-api/docker-compose.dev.yml
   - ./touroperator-frontend/docker-compose.dev.yml
   - ./touroperator-backend/docker-compose.dev.yml
 services:

@@ -1,0 +1,34 @@
+services:
+  mitramtourism-api-backend:
+    profiles: ["tourism-api"]
+    build: 
+      context: ./
+      dockerfile: Dockerfile
+    env_file:
+      - ./server.env.dev
+    container_name: mitramtourism-api-backend
+    ports:
+      - "3050:3050"
+    environment:
+      VIRTUAL_HOST: "api.mitramtourism.com"
+      LETSENCRYPT_HOST: "api.mitramtourism.com"
+      LETSENCRYPT_EMAIL: "roy.cognizant.subhankar623@gmail.com"
+    depends_on:
+      - keycloak
+    networks:
+      - mitramtourism-api-net
+    restart: always
+    command: npm start
+    
+volumes:
+  keycloak_data:
+    driver: local
+  postgres-data:
+    driver: local
+networks:
+  mitramtourism-api-net:
+    driver: bridge
+    external: true
+  touroperator-net:
+    driver: bridge
+    external: true
