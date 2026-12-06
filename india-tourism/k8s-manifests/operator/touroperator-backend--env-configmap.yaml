@@ -1,0 +1,14 @@
+apiVersion: v1
+data:
+  AWS_ACCOUNT_ID: "157208622016"
+  AWS_PRIMARY_REGION: ap-south-1
+  BCRYPT_SALT_ROUNDS: "10"
+  JWT_EXPIRES_IN: "45"
+  JWT_SECRET: 4f8d9b2e1c7a6d3f5e8b0a9c1d2e3f7b
+  MONGO_URI: mongodb+srv://admin:admin@cluster0.ccld8bb.mongodb.net/toursdb?retryWrites=true&w=majority
+  PORT: "5000"
+kind: ConfigMap
+metadata:
+  labels:
+    io.kompose.service: mitram-touroperator-backend-touroperator-backend--env
+  name: touroperator-backend--env

@@ -1,0 +1,28 @@
+Delete cluster
+==================
+aws eks delete-cluster --name mitram-dev-cluster
+
+Delete repository
+=====================
+
+aws ecr delete-repository --repository-name mitram-tourism-web --force --region ap-south-1
+
+aws ecr delete-repository --repository-name mitram-tourism-backend --force --region ap-south-1
+
+aws ecr delete-repository --repository-name mitram-tourism-api --force --region ap-south-1
+
+aws ecr delete-repository --repository-name mitram-touroperator-frontend --force --region ap-south-1
+
+aws ecr delete-repository --repository-name mitram-touroperator-backend --force --region ap-south-1
+
+
+aws ecr delete-repository --repository-name mitram-tourism-web --force --region ap-south-1
+
+
+Undeploy from EKS FROM YAML
+============================
+kubectl delete -f .
+
+aws eks list-nodegroups --cluster-name mitram-dev-cluster --region ap-south-1
+
+aws eks delete-nodegroup --cluster-name mitram-dev-cluster --nodegroup-name ng-70f6b423 --region ap-south-1

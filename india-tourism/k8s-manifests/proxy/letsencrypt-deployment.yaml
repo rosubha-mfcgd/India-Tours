@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: kompose --profile proxy convert -f docker-compose.yaml -o k8s-manifests/proxy --verbose
+    kompose.version: 1.39.0 (f90c0f540)
+  labels:
+    io.kompose.service: letsencrypt
+  name: letsencrypt
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: letsencrypt
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: kompose --profile proxy convert -f docker-compose.yaml -o k8s-manifests/proxy --verbose
+        kompose.version: 1.39.0 (f90c0f540)
+      labels:
+        io.kompose.service: letsencrypt
+    spec:
+      containers:
+        - env:
+            - name: NGINX_PROXY_CONTAINER
+              value: nginx-proxy
+          image: jrcs/letsencrypt-nginx-proxy-companion
+          name: letsencrypt
+          volumeMounts:
+            - mountPath: /etc/nginx/certs
+              name: letsencrypt-claim1
+            - mountPath: /etc/nginx/vhost.d
+              name: letsencrypt-claim2
+            - mountPath: /usr/share/nginx/html
+              name: letsencrypt-claim3
+      restartPolicy: Always
+      volumes:
+        - name: letsencrypt-claim1
+          persistentVolumeClaim:
+            claimName: letsencrypt-claim1
+        - name: letsencrypt-claim2
+          persistentVolumeClaim:
+            claimName: letsencrypt-claim2
+        - name: letsencrypt-claim3
+          persistentVolumeClaim:
+            claimName: letsencrypt-claim3

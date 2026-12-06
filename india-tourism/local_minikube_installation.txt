@@ -1,0 +1,127 @@
+Install Minikube
+==================
+winget install Kubernetes.minikube
+
+Start Minikube
+===================
+minikube start --driver=docker
+
+minikube addons enable storage-provisioner
+minikube addons enable default-storageclass
+minikube addons enable ingress (Enable Ingress)
+kubectl apply -f https://github.com/cert-manager/cert-manager/releases/latest/download/cert-manager.yaml (Install cert-manager)
+
+Wait for the pods: kubectl get pods -n cert-manager
+
+
+
+Create a minikube cluster on minikube
+=======================================
+minikube start -p mitram-cluster
+
+Show all clusters in minikube
+================================
+kubectl config get-clusters
+
+Set the cluster as current context
+=======================================
+kubectl config use-context mitram-cluster
+
+Create namespace
+=====================
+kubectl create namespace mitram-dev
+
+Deploy app in minikube namespace
+====================================
+kubectl apply -f . -n mitram-dev
+
+Find deployment in minikube namespace
+====================================
+kubectl get deployments -n mitram-dev
+
+delete pods and don't regenrate the pods again
+================================================
+kubectl scale deployment extra-service --replicas=0 -n mitram-dev
+kubectl scale deployment keycloak --replicas=0 -n mitram-dev
+kubectl scale deployment letsencrypt --replicas=0 -n mitram-dev
+kubectl scale deployment mitram-tourism-frontend  --replicas=0 -n mitram-dev
+kubectl scale deployment mitram-touroperator-frontend --replicas=0 -n mitram-dev
+kubectl scale deployment mitram-touroperator-backend --replicas=0 -n mitram-dev
+kubectl scale deployment mitramtourism-api-backend --replicas=0 -n mitram-dev
+kubectl scale deployment mitramtourism-backend --replicas=0 -n mitram-dev
+kubectl scale deployment nginx --replicas=0 -n mitram-dev
+kubectl scale deployment postgres --replicas=0 -n mitram-dev
+
+
+kubectl delete deployment extra-service -n mitram-dev
+kubectl delete deployment keycloak -n mitram-dev
+kubectl delete deployment letsencrypt -n mitram-dev
+kubectl delete deployment mitram-tourism-frontend  -n mitram-dev
+kubectl delete deployment mitram-touroperator-frontend -n mitram-dev
+kubectl delete deployment mitram-touroperator-backend -n mitram-dev
+kubectl delete deployment mitramtourism-api-backend -n mitram-dev
+kubectl delete deployment mitramtourism-backend -n mitram-dev
+kubectl delete deployment nginx -n mitram-dev
+kubectl delete deployment postgres -n mitram-dev
+
+
+
+Check pod status in namespace
+===============================
+kubectl get pods -n mitram-dev -o wide
+
+If you're not sure of the namespace name:
+===============================================
+kubectl get ns
+
+To see all resources in that namespace:
+===========================================
+kubectl get all -n mitram-dev
+
+Check container logs for pods
+===============================
+
+# View logs from a pod
+kubectl logs keycloak-d5f784585-lnc57
+
+# Follow logs in real time
+kubectl logs -f keycloak-d5f784585-lnc57
+
+# View logs from a specific container in a multi-container pod
+kubectl logs <pod-name> -c <container-name>
+
+# View previous container logs (after restart/crash)
+kubectl logs <pod-name> --previous
+
+#Delete pods and restart
+
+kubectl delete pod keycloak-d5f784585-6f72h -n mitram-dev
+
+kubectl delete pod letsencrypt-ffdf457bb-sb6dz -n mitram-dev
+
+kubectl delete pod mitram-touroperator-backend-67b945954-mw8p8 -n mitram-dev
+
+kubectl delete pod mitram-touroperator-frontend-665c9dfd79-2drfs -n mitram-dev
+
+kubectl delete pod mitramtourism-backend-668d5f7fcf-xb6l9 -n mitram-dev
+
+kubectl delete pod postgres-6796d88444-bjbf2 -n mitram-dev
+
+kubectl delete pod nginx-6477fb67fc-4qwkx -n mitram-dev
+
+
+Enable storage:
+==================
+minikube addons enable storage-provisioner
+minikube addons enable default-storageclass
+
+Create service and deployment yamls from docker compose
+=========================================================
+mkdir -p k8s-manifests
+kompose --profile infra convert -f docker-compose.yaml -o k8s-manifests/infra --verbose
+kompose --profile operator convert -f docker-compose.yaml -o ./k8s-manifests/operator --verbose
+
+kompose --profile proxy convert -f docker-compose.yaml -o k8s-manifests/proxy --verbose
+kompose --profile infra --profile proxy --profile tourism convert -f docker-compose.yaml -o k8s-manifests/tourism --verbose
+
+

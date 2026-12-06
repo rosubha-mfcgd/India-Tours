@@ -1,0 +1,9 @@
+apiVersion: v1
+data:
+  AWS_ACCOUNT_ID: "157208622016"
+  AWS_PRIMARY_REGION: ap-south-1
+kind: ConfigMap
+metadata:
+  labels:
+    io.kompose.service: mitram-touroperator-frontend-touroperator-frontend--env
+  name: touroperator-frontend--env

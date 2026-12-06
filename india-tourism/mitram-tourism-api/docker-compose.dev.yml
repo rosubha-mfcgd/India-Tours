@@ -10,8 +10,8 @@ services:
     ports:
       - "3050:3050"
     environment:
-      VIRTUAL_HOST: "api.mitramtourism.com"
-      LETSENCRYPT_HOST: "api.mitramtourism.com"
+      VIRTUAL_HOST: "toursearch-api.mitramtourism.com"
+      LETSENCRYPT_HOST: "toursearch-api.mitramtourism.com"
       LETSENCRYPT_EMAIL: "roy.cognizant.subhankar623@gmail.com"
     depends_on:
       - keycloak
@@ -27,8 +27,5 @@ volumes:
     driver: local
 networks:
   mitramtourism-api-net:
-    driver: bridge
-    external: true
-  touroperator-net:
     driver: bridge
     external: true

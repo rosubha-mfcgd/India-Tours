@@ -1,0 +1,103 @@
+
+
+Create the cluster
+===================
+
+eksctl create cluster --name mitram-dev-cluster --region ap-south-1 --nodes 2 --node-type t3.medium
+
+
+Create Repository
+====================
+aws ecr create-repository --repository-name mitram-tourism-web
+
+aws ecr create-repository --repository-name mitram-tourism-backend
+
+aws ecr create-repository --repository-name mitram-tourism-api
+
+aws ecr create-repository --repository-name mitram-touroperator-frontend
+
+aws ecr create-repository --repository-name mitram-touroperator-backend
+
+
+Get ECR Login token
+======================
+
+aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 157208622016.dkr.ecr.ap-south-1.amazonaws.com
+
+
+Build and Push Images
+======================
+docker build -t mitram-tourism-web .
+
+docker tag mitram-tourism-web:latest 157208622016.dkr.ecr.ap-south-1.amazonaws.com/mitram-tourism-web:latest
+
+docker push 157208622016.dkr.ecr.ap-south-1.amazonaws.com/mitram-tourism-web:latest
+
+docker build -t mitram-tourism-backend .
+
+docker tag mitram-tourism-backend:latest 157208622016.dkr.ecr.ap-south-1.amazonaws.com/mitram-tourism-backend:latest
+
+docker push 157208622016.dkr.ecr.ap-south-1.amazonaws.com/mitram-tourism-backend:latest
+
+docker build -t mitram-touroperator-frontend .
+
+docker tag mitram-touroperator-frontend:latest 157208622016.dkr.ecr.ap-south-1.amazonaws.com/mitram-touroperator-frontend:latest
+
+docker push 157208622016.dkr.ecr.ap-south-1.amazonaws.com/mitram-touroperator-frontend:latest
+
+
+docker build -t mitram-tourism-api .
+
+docker tag mitram-tourism-api:latest 157208622016.dkr.ecr.ap-south-1.amazonaws.com/mitram-tourism-api:latest
+
+docker push 157208622016.dkr.ecr.ap-south-1.amazonaws.com/mitram-tourism-api:latest
+
+
+
+
+docker build -t mitram-touroperator-frontend .
+
+docker tag mitram-touroperator-frontend:latest 157208622016.dkr.ecr.ap-south-1.amazonaws.com/mitram-touroperator-frontend:latest
+
+docker push 157208622016.dkr.ecr.ap-south-1.amazonaws.com/mitram-touroperator-frontend:latest
+
+
+docker build -t mitram-touroperator-backend .
+
+docker tag mitram-touroperator-backend:latest 157208622016.dkr.ecr.ap-south-1.amazonaws.com/mitram-touroperator-backend:latest
+
+docker push 157208622016.dkr.ecr.ap-south-1.amazonaws.com/mitram-touroperator-backend:latest
+
+
+create network
+================
+docker network create mitramtourism-api-net
+docker network create mitramtourism-net
+docker network create touroperator-net
+Start up docker compose up
+===========================
+docker compose --profile infra --profile proxy --profile tourism --profile operator --profile tourism-api up --build
+
+Run Kompose convert to change the deployment files
+====================================================
+kompose --profile infra convert -f docker-compose.yaml -o ./k8s-manifests/infra --verbose 
+kompose --profile operator convert -f docker-compose.yaml -o ./k8s-manifests/operator --verbose 
+kompose --profile proxy convert -f docker-compose.yaml -o ./k8s-manifests/proxy --verbose
+kompose --profile keycloak convert -f docker-compose.yaml -o ./k8s-manifests/keycloak --verbose
+kompose --profile infra --profile tourism convert -f docker-compose.yaml -o ./k8s-manifests/tourism --verbose 
+kompose --profile tourism-api --profile infra convert -f docker-compose.yaml -o ./k8s-manifests/tourism-api --verbose
+
+Deploy to EKS
+===============
+kubectl apply -f .
+
+To check the pods running on your EKS cluster, use:
+====================================================
+kubectl get pods -A -o wide
+ 
+
+
+aws eks list-nodegroups --cluster-name <cluster-name> --region ap-south-1
+
+
+ 

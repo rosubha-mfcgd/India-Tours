@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    kompose.cmd: kompose --profile operator convert -f docker-compose.yaml -o ./k8s-manifests/operator --verbose
+    kompose.version: 1.39.0 (f90c0f540)
+  labels:
+    io.kompose.service: mitram-touroperator-frontend
+  name: mitram-touroperator-frontend
+spec:
+  ports:
+    - name: "3001"
+      port: 3001
+      targetPort: 3001
+  selector:
+    io.kompose.service: mitram-touroperator-frontend
