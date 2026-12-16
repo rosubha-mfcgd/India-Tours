@@ -52,6 +52,7 @@ spec:
             - name: KC_HTTP_ENABLED
               value: "true"
           image: quay.io/keycloak/keycloak:latest
+          imagePullPolicy: IfNotPresent
           livenessProbe:
             exec:
               command:

@@ -33,6 +33,7 @@ spec:
                 name: touroperator-frontend--env
           image: mitram-touroperator-frontend:latest
           name: mitram-touroperator-frontend
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3001
               protocol: TCP

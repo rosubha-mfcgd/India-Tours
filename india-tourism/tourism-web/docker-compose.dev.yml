@@ -1,5 +1,8 @@
 services:
   mitram-tourism-frontend:
+    image: mitram-tourism-frontend:latest
+    ports:
+     - "8083:8083"
     profiles: ["tourism"]
     build: 
       context: ./

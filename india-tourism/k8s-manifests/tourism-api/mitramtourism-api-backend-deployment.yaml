@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: kompose --profile tourism-api --profile infra convert -f docker-compose.yaml -o ./k8s-manifests/tourism-api --verbose
+    kompose.version: 1.39.0 (f90c0f540)
+  labels:
+    io.kompose.service: mitramtourism-api-backend
+  name: mitramtourism-api-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: mitramtourism-api-backend
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: kompose --profile tourism-api --profile infra convert -f docker-compose.yaml -o ./k8s-manifests/tourism-api --verbose
+        kompose.version: 1.39.0 (f90c0f540)
+      labels:
+        io.kompose.service: mitramtourism-api-backend
+    spec:
+      containers:
+        - args:
+            - npm
+            - start
+          env:
+            - name: LETSENCRYPT_EMAIL
+              value: roy.cognizant.subhankar623@gmail.com
+            - name: LETSENCRYPT_HOST
+              value: toursearch-api.mitramtourism.com
+            - name: VIRTUAL_HOST
+              value: toursearch-api.mitramtourism.com
+          envFrom:
+            - configMapRef:
+                name: mitram-tourism-api-server-env-dev
+          image: mitramtourism-api-backend
+          imagePullPolicy: IfNotPresent
+          name: mitramtourism-api-backend
+          ports:
+            - containerPort: 3050
+              protocol: TCP
+      restartPolicy: Always

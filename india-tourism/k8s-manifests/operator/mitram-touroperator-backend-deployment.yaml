@@ -38,6 +38,7 @@ spec:
                 name: touroperator-backend--env
           image: mitram-touroperator-backend
           name: mitram-touroperator-backend
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5000
               protocol: TCP

@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: kompose --profile infra --profile proxy --profile tourism convert -f docker-compose.yaml -o k8s-manifests/tourism --verbose
+    kompose.version: 1.39.0 (f90c0f540)
+  labels:
+    io.kompose.service: mitram-tourism-frontend
+  name: mitram-tourism-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: mitram-tourism-frontend
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: kompose --profile infra --profile proxy --profile tourism convert -f docker-compose.yaml -o k8s-manifests/tourism --verbose
+        kompose.version: 1.39.0 (f90c0f540)
+      labels:
+        io.kompose.service: mitram-tourism-frontend
+    spec:
+      containers:
+        - env:
+            - name: LETSENCRYPT_EMAIL
+              value: roy.cognizant.subhankar623@gmail.com
+            - name: LETSENCRYPT_HOST
+              value: mitramtourism.com
+            - name: VIRTUAL_HOST
+              value: mitramtourism.com
+          envFrom:
+            - configMapRef:
+                name: tourism-web--env
+          image: mitram-tourism-frontend:latest
+          name: mitram-tourism-frontend
+          ports:
+            - containerPort: 8083
+              protocol: TCP
+      restartPolicy: Always

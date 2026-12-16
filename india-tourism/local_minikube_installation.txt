@@ -1,23 +1,76 @@
 Install Minikube
 ==================
 winget install Kubernetes.minikube
+Clear docker image 
+====================
+docker system prune -a
+
+download kicbase image version v0.0.51
+==========================================
+docker pull gcr.io/k8s-minikube/kicbase:v0.0.51
+
+add it to the Minikube cache
+=============================
+minikube cache add gcr.io/k8s-minikube/kicbase:v0.0.51
+
+
+Create docker image
+======================
+docker network create mitramtourism-api-net
+docker network create mitramtourism-net
+docker network create touroperator-net
+Run the commands from "india-tourism" root folder
+docker compose --profile infra --profile proxy --profile operator up --build
+
+docker compose --profile infra --profile proxy --profile tourism up --build
+
+docker compose --profile infra --profile proxy --profile tourism-api up --build
+docker network create mitramtourism-api-net
+docker network create mitramtourism-net
+docker network create touroperator-net
+
+docker compose --profile infra --profile proxy --profile operator up --build
+
+docker compose --profile infra --profile proxy --profile tourism up --build
+
+docker compose --profile infra --profile proxy --profile tourism-api up --build
+
+load image into Minikube
+==========================
+minikube image load mitram-tourism-frontend:latest
+minikube image load mitramtourism-backend:latest
+minikube image load mitram-touroperator-backend:latest
+minikube image load mitram-touroperator-frontend:latest
+minikube image load mitramtourism-api-backend:latest
+minikube image load jwilder/nginx-proxy:latest
+minikube image load nginx:latest
+minikube image load jrcs/letsencrypt-nginx-proxy-companion:latest
+minikube image load mitramtourism-api-backend:latest
+
 
 Start Minikube
 ===================
-minikube start --driver=docker
+
+set HTTPS_PROXY=https://minikube.sigs.k8s.io/docs/reference/networking/proxy/
+minikube start --driver=docker --memory=2500 --cpus=2 --host-only-cidr --service-cluster-ip-range
 
 minikube addons enable storage-provisioner
 minikube addons enable default-storageclass
 minikube addons enable ingress (Enable Ingress)
 kubectl apply -f https://github.com/cert-manager/cert-manager/releases/latest/download/cert-manager.yaml (Install cert-manager)
 
+After the addon is enabled, please run "minikube tunnel" and your ingress resources would be available at "127.0.0.1"
 Wait for the pods: kubectl get pods -n cert-manager
 
+List all images inside Minikube:
+==================================
+minikube image ls
 
 
 Create a minikube cluster on minikube
 =======================================
 minikube start -p mitram-cluster
+
 
 Show all clusters in minikube
 ================================
@@ -36,8 +89,14 @@ Deploy app in minikube namespace
 kubectl apply -f . -n mitram-dev
 
 Find deployment in minikube namespace
-====================================
+=======================================
 kubectl get deployments -n mitram-dev
+
+Remove the failing pods
+========================
+kubectl delete deployment nginx -n mitram-dev
+kubectl delete deployment mitram-tourism-frontend -n mitram-dev
+kubectl delete service nginx -n mitram-dev
 
 delete pods and don't regenrate the pods again
 ================================================
@@ -73,6 +132,31 @@ kubectl get pods -n mitram-dev -o wide
 If you're not sure of the namespace name:
 ===============================================
 kubectl get ns
+
+Get image name used for deployment
+================================
+kubectl get deployment mitramtourism-backend -n mitram-dev -o jsonpath="{.spec.template.spec.containers[0].image}"
+
+rename docker images
+======================
+docker tag mitram-app-mitramtourism-backend:latest mitramtourism-backend:latest
+docker rmi mitram-app-mitramtourism-backend:latest
+
+docker tag mitram-app-mitram-tourism-frontend:latest mitram-tourism-frontend:latest
+docker rmi mitram-app-mitramtourism-backend:latest
+
+docker tag mitram-app-mitram-touroperator-backend:latest mitram-touroperator-backend:latest
+docker rmi mitram-app-mitram-touroperator-backend:latest
+
+docker tag mitram-app-mitram-touroperator-frontend:latest mitram-touroperator-frontend:latest
+docker rmi mitram-app-mitram-touroperator-frontend:latest
+
+docker tag mitram-app-mitramtourism-api-backend:latest mitramtourism-api-backend:latest
+docker rmi mitram-app-mitramtourism-api-backend:latest
+
+Load images in minikube
+===========================
+minikube image load mitramtourism-api-backend:latest
 
 To see all resources in that namespace:
 ===========================================
@@ -124,4 +208,26 @@ kompose --profile operator convert -f docker-compose.yaml -o ./k8s-manifests/ope
 kompose --profile proxy convert -f docker-compose.yaml -o k8s-manifests/proxy --verbose
 kompose --profile infra --profile proxy --profile tourism convert -f docker-compose.yaml -o k8s-manifests/tourism --verbose
 
+kompose --profile tourism-api --profile infra convert -f docker-compose.yaml -o ./k8s-manifests/tourism-api --verbose
+
+Deploy in minikube
+======================
+kubectl apply -R -f k8s-manifests/infra/
+(please note postgres-pvc.yml is not created by Kompose, create this separately and apply:- 
+kubectl apply -f postgres-pvc.yml -n mitram-dev --validate=false)
+
+install operator
+==================
+kubectl apply -f touroperator-backend--env-configmap.yaml -n mitram-dev
+kubectl apply -f touroperator-frontend--env-configmap.yaml -n mitram-dev
+
+kubectl apply -R -f k8s-manifests/infra/
+
+Check if pods are running
+=============================
+kubectl get pods -w
+
+Get failure logs for images not starting up
+============================================
+kubectl describe pod mitramtourism-backend-594cfb997c-nzbtm -n mitram-dev
 

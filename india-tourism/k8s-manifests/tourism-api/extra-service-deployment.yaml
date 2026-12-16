@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: kompose --profile tourism-api --profile infra convert -f docker-compose.yaml -o ./k8s-manifests/tourism-api --verbose
+    kompose.version: 1.39.0 (f90c0f540)
+  labels:
+    io.kompose.service: extra-service
+  name: extra-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: extra-service
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: kompose --profile tourism-api --profile infra convert -f docker-compose.yaml -o ./k8s-manifests/tourism-api --verbose
+        kompose.version: 1.39.0 (f90c0f540)
+      labels:
+        io.kompose.service: extra-service
+    spec:
+      containers:
+        - image: nginx:latest
+          name: extra-service
+      restartPolicy: Always

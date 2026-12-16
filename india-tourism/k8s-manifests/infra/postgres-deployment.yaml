@@ -32,6 +32,7 @@ spec:
               value: admin
           image: postgres:18
           name: postgres-db
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5432
               protocol: TCP

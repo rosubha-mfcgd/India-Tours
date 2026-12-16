@@ -7,7 +7,9 @@ ENV REACT_APP_SERVER_URI=$REACT_APP_SERVER_URI
 WORKDIR /app
 COPY package*.json ./
 #RUN npm install --legacy-peer-deps
-RUN npm ci --legacy-peer-deps --prefer-offline --no-audit --no-fund
+RUN npm config set registry https://registry.npmjs.org/
+RUN npm config set maxsockets 50
+RUN npm ci --legacy-peer-deps --no-audit --no-fund
 COPY . .
 # Build the app (outputs to 'dist' for Vite or 'build' for CRA)
 RUN npm run build
