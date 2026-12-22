@@ -20,6 +20,8 @@ docker network create mitramtourism-api-net
 docker network create mitramtourism-net
 docker network create touroperator-net
 Run the commands from "india-tourism" root folder
+==================================================
+npm cache verify
 docker compose --profile infra --profile proxy --profile operator up --build
 
 docker compose --profile infra --profile proxy --profile tourism up --build
@@ -35,6 +37,21 @@ docker compose --profile infra --profile proxy --profile tourism up --build
 
 docker compose --profile infra --profile proxy --profile tourism-api up --build
 
+
+Remove docker images from docker hub
+========================================
+
+Summary of Commands
+Command	Image             Doesn't Exist	             Image Already Exists
+docker compose up
+	                   Builds image, then starts	Reuses existing image
+docker compose up --build
+	                  Builds image, then starts	Rebuilds image, then starts
+docker compose up --no-build
+	                  Fails with an error	Reuses existing image
+
+
+
 load image into Minikube
 ==========================
 minikube image load mitram-tourism-frontend:latest
@@ -45,14 +62,16 @@ minikube image load mitramtourism-api-backend:latest
 minikube image load jwilder/nginx-proxy:latest
 minikube image load nginx:latest
 minikube image load jrcs/letsencrypt-nginx-proxy-companion:latest
-minikube image load mitramtourism-api-backend:latest
 
+remove image from minikube
+============================
+minikube image rm <image-name>:<tag>
 
 Start Minikube
 ===================
 
 set HTTPS_PROXY=https://minikube.sigs.k8s.io/docs/reference/networking/proxy/
-minikube start --driver=docker --memory=2500 --cpus=2 --host-only-cidr --service-cluster-ip-range
+minikube start --driver=docker --container-runtime=containerd --cpus=2 --memory=3072 --kubernetes-version=v1.37.0
 
 minikube addons enable storage-provisioner
 minikube addons enable default-storageclass
@@ -91,39 +110,6 @@ kubectl apply -f . -n mitram-dev
 Find deployment in minikube namespace
 =======================================
 kubectl get deployments -n mitram-dev
-
-Remove the failing pods
-========================
-kubectl delete deployment nginx -n mitram-dev
-kubectl delete deployment mitram-tourism-frontend -n mitram-dev
-kubectl delete service nginx -n mitram-dev
-
-delete pods and don't regenrate the pods again
-================================================
-kubectl scale deployment extra-service --replicas=0 -n mitram-dev
-kubectl scale deployment keycloak --replicas=0 -n mitram-dev
-kubectl scale deployment letsencrypt --replicas=0 -n mitram-dev
-kubectl scale deployment mitram-tourism-frontend  --replicas=0 -n mitram-dev
-kubectl scale deployment mitram-touroperator-frontend --replicas=0 -n mitram-dev
-kubectl scale deployment mitram-touroperator-backend --replicas=0 -n mitram-dev
-kubectl scale deployment mitramtourism-api-backend --replicas=0 -n mitram-dev
-kubectl scale deployment mitramtourism-backend --replicas=0 -n mitram-dev
-kubectl scale deployment nginx --replicas=0 -n mitram-dev
-kubectl scale deployment postgres --replicas=0 -n mitram-dev
-
-
-kubectl delete deployment extra-service -n mitram-dev
-kubectl delete deployment keycloak -n mitram-dev
-kubectl delete deployment letsencrypt -n mitram-dev
-kubectl delete deployment mitram-tourism-frontend  -n mitram-dev
-kubectl delete deployment mitram-touroperator-frontend -n mitram-dev
-kubectl delete deployment mitram-touroperator-backend -n mitram-dev
-kubectl delete deployment mitramtourism-api-backend -n mitram-dev
-kubectl delete deployment mitramtourism-backend -n mitram-dev
-kubectl delete deployment nginx -n mitram-dev
-kubectl delete deployment postgres -n mitram-dev
-
-
 
 Check pod status in namespace
 ===============================
@@ -223,6 +209,40 @@ kubectl apply -f touroperator-frontend--env-configmap.yaml -n mitram-dev
 
 kubectl apply -R -f k8s-manifests/infra/
 
+
+Remove the failing pods
+========================
+kubectl delete deployment nginx -n mitram-dev
+kubectl delete deployment mitram-tourism-frontend -n mitram-dev
+kubectl delete service nginx -n mitram-dev
+
+
+Reinstall pods again in minikube
+=================================
+delete pods and don't regenrate the pods again
+================================================
+kubectl scale deployment extra-service --replicas=0 -n mitram-dev
+kubectl scale deployment keycloak --replicas=0 -n mitram-dev
+kubectl scale deployment letsencrypt --replicas=0 -n mitram-dev
+kubectl scale deployment mitram-tourism-frontend  --replicas=0 -n mitram-dev
+kubectl scale deployment mitram-touroperator-frontend --replicas=0 -n mitram-dev
+kubectl scale deployment mitram-touroperator-backend --replicas=0 -n mitram-dev
+kubectl scale deployment mitramtourism-api-backend --replicas=0 -n mitram-dev
+kubectl scale deployment mitramtourism-backend --replicas=0 -n mitram-dev
+kubectl scale deployment nginx --replicas=0 -n mitram-dev
+kubectl scale deployment postgres --replicas=0 -n mitram-dev
+
+
+kubectl delete deployment extra-service -n mitram-dev
+kubectl delete deployment keycloak -n mitram-dev
+kubectl delete deployment letsencrypt -n mitram-dev
+kubectl delete deployment mitram-tourism-frontend  -n mitram-dev
+kubectl delete deployment mitram-touroperator-frontend -n mitram-dev
+kubectl delete deployment mitram-touroperator-backend -n mitram-dev
+kubectl delete deployment mitramtourism-api-backend -n mitram-dev
+kubectl delete deployment mitramtourism-backend -n mitram-dev
+kubectl delete deployment nginx -n mitram-dev
+kubectl delete deployment postgres -n mitram-dev
 Check if pods are running
 =============================
 kubectl get pods -w
@@ -230,4 +250,55 @@ kubectl get pods -w
 Get failure logs for images not starting up
 ============================================
 kubectl describe pod mitramtourism-backend-594cfb997c-nzbtm -n mitram-dev
+
+kubectl get deployment mitram-tourism-frontend -n mitram-dev -o jsonpath='{range .spec.template.spec.containers[*]}{.name}{" "}{.image}{" "}{.imagePullPolicy}{"\n"}{end}'
+
+
+kubectl exec -it mitram-tourism-frontend-5df87bc66c-wldnd -n mitram-dev -- sh
+
+Execute  running pods in browser
+==================================
+kubectl port-forward svc/mitram-tourism-frontend 9090:8083 -n mitram-dev
+
+Forwarding from 127.0.0.1:9090 -> 80
+Forwarding from [::1]:9090 -> 80
+
+Then run http://localhost:9090/
+
+
+Validate Nginx
+==================
+kubectl exec deployment/mitram-nginx -n mitram-dev -- nginx -t
+
+Expected:
+nginx: configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+Check configMap 
+==================
+kubectl get configmap -n mitram-dev
+
+Access application via nginx 
+================================
+kubectl port-forward pod/mitram-nginx-f8d649557-76999 9090:80 -n mitram-dev
+Then run http://localhost:9090/
+
+Access keycloak via nginx 
+================================
+kubectl port-forward svc/keycloak 8180:8080 -n mitram-dev
+
+Check backend logs
+==================
+kubectl logs deployment/mitramtourism-backend -n mitram-dev --tail=100
+
+
+Check the backend Service
+=============================
+kubectl get svc mitramtourism-backend -n mitram-dev -o yaml
+
+
+Check environment variables of backend service
+================================================
+kubectl exec deployment/mitramtourism-backend -n mitram-dev -- printenv
+
 

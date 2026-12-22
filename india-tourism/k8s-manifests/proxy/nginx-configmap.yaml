@@ -1,0 +1,46 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mitram-nginx-config
+  namespace: mitram-dev
+
+data:
+  default.conf: |
+    server {
+        listen 80;
+        server_name _;
+
+        location /api/ {
+            proxy_pass http://mitramtourism-backend.mitram-dev.svc.cluster.local:8090/;
+
+            proxy_http_version 1.1;
+
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        }
+        
+        location / {
+            proxy_pass http://mitram-tourism-frontend:80;
+
+            proxy_http_version 1.1;
+            proxy_set_header Host $host;
+        }
+        location /realms/ {
+            proxy_pass http://keycloak:8080;
+
+            proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-Host $http_host;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        }
+
+        location /resources/ {
+            proxy_pass http://keycloak:8080;
+
+            proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-Host $http_host;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        }
+    }

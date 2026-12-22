@@ -1,55 +1,46 @@
 apiVersion: apps/v1
 kind: Deployment
+
 metadata:
-  annotations:
-    kompose.cmd: kompose --profile proxy convert -f docker-compose.yaml -o k8s-manifests/proxy --verbose
-    kompose.version: 1.39.0 (f90c0f540)
-  labels:
-    io.kompose.service: nginx
-  name: nginx
+  name: mitram-nginx
+  namespace: mitram-dev
+
 spec:
   replicas: 1
+
   selector:
     matchLabels:
-      io.kompose.service: nginx
-  strategy:
-    type: Recreate
+      app: mitram-nginx
+
   template:
     metadata:
-      annotations:
-        kompose.cmd: kompose --profile proxy convert -f docker-compose.yaml -o k8s-manifests/proxy --verbose
-        kompose.version: 1.39.0 (f90c0f540)
       labels:
-        io.kompose.service: nginx
+        app: mitram-nginx
+
     spec:
       containers:
-        - image: jwilder/nginx-proxy
-          name: nginx-proxy
+        - name: nginx
+          image: nginx:alpine
+
           imagePullPolicy: IfNotPresent
+
           ports:
             - containerPort: 80
-              protocol: TCP
-            - containerPort: 81
-              protocol: TCP
-            - containerPort: 8443
-              protocol: TCP
-            - containerPort: 8444
-              protocol: TCP
+
+          resources:
+            requests:
+              memory: "32Mi"
+              cpu: "25m"
+            limits:
+              memory: "128Mi"
+              cpu: "250m"
+
           volumeMounts:
-            - mountPath: /etc/nginx/certs
-              name: nginx-claim1
-            - mountPath: /etc/nginx/vhost.d
-              name: nginx-claim2
-            - mountPath: /usr/share/nginx/html
-              name: nginx-claim3
-      restartPolicy: Always
+            - name: nginx-config
+              mountPath: /etc/nginx/conf.d/default.conf
+              subPath: default.conf
+
       volumes:
-        - name: nginx-claim1
-          persistentVolumeClaim:
-            claimName: nginx-claim1
-        - name: nginx-claim2
-          persistentVolumeClaim:
-            claimName: nginx-claim2
-        - name: nginx-claim3
-          persistentVolumeClaim:
-            claimName: nginx-claim3
+        - name: nginx-config
+          configMap:
+            name: mitram-nginx-config

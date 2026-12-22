@@ -27,6 +27,7 @@ spec:
             - name: NGINX_PROXY_CONTAINER
               value: nginx-proxy
           image: jrcs/letsencrypt-nginx-proxy-companion
+          imagePullPolicy: IfNotPresent
           name: letsencrypt
           volumeMounts:
             - mountPath: /etc/nginx/certs

@@ -1,25 +1,26 @@
 apiVersion: v1
 kind: Service
 metadata:
-  annotations:
-    kompose.cmd: kompose --profile proxy convert -f docker-compose.yaml -o k8s-manifests/proxy --verbose
-    kompose.version: 1.39.0 (f90c0f540)
-  labels:
-    io.kompose.service: nginx
-  name: nginx
+  name: mitram-nginx
+  namespace: mitram-dev
 spec:
+  type: ClusterIP
+
+  selector:
+    app: mitram-nginx
+    io.kompose.service: mitram-nginx
+
   ports:
-    - name: "80"
+    - name: http
       port: 80
       targetPort: 80
-    - name: "81"
+    - name: server
       port: 81
       targetPort: 81
-    - name: "8443"
+    - name: https-server
       port: 8443
       targetPort: 8443
-    - name: "8444"
+    - name: https-server-1
       port: 8444
       targetPort: 8444
-  selector:
-    io.kompose.service: nginx
+      protocol: TCP

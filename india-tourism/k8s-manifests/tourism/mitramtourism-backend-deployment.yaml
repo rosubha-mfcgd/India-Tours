@@ -35,6 +35,7 @@ spec:
             - configMapRef:
                 name: server-server-env-dev
           image: mitramtourism-backend
+          imagePullPolicy: IfNotPresent
           name: mitramtourism-backend
           ports:
             - containerPort: 8090

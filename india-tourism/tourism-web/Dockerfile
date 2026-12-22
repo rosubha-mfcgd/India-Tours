@@ -9,7 +9,7 @@ COPY package*.json ./
 #RUN npm install --legacy-peer-deps
 RUN npm config set registry https://registry.npmjs.org/
 RUN npm config set maxsockets 50
-RUN npm ci --legacy-peer-deps --no-audit --no-fund
+RUN npm ci --legacy-peer-deps --prefer-offline --no-audit --no-fund --progress=false
 COPY . .
 # Build the app (outputs to 'dist' for Vite or 'build' for CRA)
 RUN npm run build

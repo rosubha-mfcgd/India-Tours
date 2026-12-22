@@ -8,7 +8,8 @@ services:
       context: ./
       dockerfile: Dockerfile
       args:
-        REACT_APP_SERVER_URI: "http://api.mitramtourism.com/api/" # Exampleargs:
+        #REACT_APP_SERVER_URI: "http://api.mitramtourism.com/api/" # Exampleargs:
+        REACT_APP_SERVER_URI: "/api/"
     env_file:
       - ./.env
     environment:

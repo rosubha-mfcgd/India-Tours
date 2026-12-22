@@ -23,7 +23,7 @@ services:
   keycloak:
     profiles: ["infra"]
     image: quay.io/keycloak/keycloak:latest
-    container_name: keycloak7
+    container_name: keycloak
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
       KC_BOOTSTRAP_ADMIN_PASSWORD: admin
@@ -31,7 +31,7 @@ services:
       KC_DB_URL: jdbc:postgresql://postgres/keycloakdb
       KC_DB_USERNAME: admin
       KC_DB_PASSWORD: admin
-      KC_HOSTNAME: http://keycloak7:8080
+      KC_HOSTNAME: http://keycloak:8080
       KC_HOSTNAME_STRICT: "false"
       KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
       KC_HTTP_ENABLED: "true"
