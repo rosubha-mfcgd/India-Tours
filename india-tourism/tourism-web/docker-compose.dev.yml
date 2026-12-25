@@ -10,7 +10,7 @@ services:
       args:
         #REACT_APP_SERVER_URI: "http://api.mitramtourism.com/api/" # Exampleargs:
         REACT_APP_SERVER_URI: "/api/"
-        REACT_APP_MITRAM_TOURISM_API_URI: "/ext/api"
+        REACT_APP_MITRAM_TOURISM_API_URI: "/ext/api/"
     env_file:
       - ./.env
     environment:

@@ -17,14 +17,18 @@
 node_modules
 
 # Ignore Docker and project management files not needed in the final image
-Dockerfile
-docker-compose*.yml
-Makefile
-README.md
-*.md
 node_modules
 build
 dist
 .git
 .gitignore
-*.log
+.env
+.env.*
+npm-debug.log*
+coverage
+.cache
+.vscode
+.idea
+Dockerfile*
+docker-compose*.yml
+docker-compose*.yaml
