@@ -12,8 +12,5 @@ spec:
     - name: "5000"
       port: 5000
       targetPort: 5000
-    - name: 5000-tcp
-      port: 5000
-      targetPort: 5000
   selector:
     io.kompose.service: mitram-touroperator-backend

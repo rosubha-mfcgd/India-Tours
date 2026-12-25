@@ -38,7 +38,7 @@ app.use(session({secret:'xcfsaqarpl',// A secret used to sign the session ID coo
   cookie: { maxAge: 3600000 } // Example: session expires in 1 hour
 }));
 //code for using implemented routes
-app.use("/api", appRouter);
+app.use("/ext/api", appRouter);
 const secretKey = 'xcfsaqarpl'; 
 const options = {
     expiresIn: '1h' // Token expires in 1 hour
@@ -47,7 +47,7 @@ const options = {
 app.get('/', (req, res) => {
   res.send('Hello World from Express!');
 });
-app.post('/api/encrypt',(req,res) =>{
+app.post('/ext/api/encrypt',(req,res) =>{
   const {decodedValue, enc_algo} = req.body;
   try{
     console.log('1. Save in API .env -> MASTER_KEY=' + masterKey.toString('hex'));
@@ -76,7 +76,7 @@ app.post('/api/encrypt',(req,res) =>{
 });
 
 
-app.post('/api/decrypt',(req,res) =>{
+app.post('/ext/api/decrypt',(req,res) =>{
   const {encryptedPayload,decr_algo} = req.body;
   try{
      const DEC_MASTER_KEY = Buffer.from(process.env.MASTER_KEY, 'hex'); 
@@ -103,7 +103,7 @@ app.post('/api/decrypt',(req,res) =>{
 });
 
 //This function generates the oAuth token for API calls
-app.post("/api/token", async(req,res) =>{
+app.post("/ext/api/token", async(req,res) =>{
 //Comment out the Auth token generation from AWS Cognito 
   //Implement the token generation from keycloak - free token generation
   let data = {

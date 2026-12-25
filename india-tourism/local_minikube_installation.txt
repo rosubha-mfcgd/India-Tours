@@ -65,7 +65,11 @@ minikube image load jrcs/letsencrypt-nginx-proxy-companion:latest
 
 remove image from minikube
 ============================
-minikube image rm <image-name>:<tag>
+minikube image rm mitramtourism-backend:latest
+minikube image rm mitramtourism-api-backend:latest
+minikube image rm mitram-touroperator-frontend:latest
+minikube image rm mitram-touroperator-backend:latest
+minikube image rm mitram-tourism-frontend:latest
 
 Start Minikube
 ===================
@@ -143,7 +147,37 @@ docker rmi mitram-app-mitramtourism-api-backend:latest
 Load images in minikube
 ===========================
 minikube image load mitramtourism-api-backend:latest
+minikube image load mitram-tourism-frontend:latest
+minikube image load mitram-touroperator-backend:latest
+minikube image load mitram-touroperator-frontend:latest
+minikube image load mitramtourism-api-backend:latest
 
+
+delete pods and don't regenrate the pods again
+================================================
+kubectl scale deployment extra-service --replicas=0 -n mitram-dev
+kubectl scale deployment keycloak --replicas=0 -n mitram-dev
+kubectl scale deployment letsencrypt --replicas=0 -n mitram-dev
+kubectl scale deployment mitram-tourism-frontend  --replicas=0 -n mitram-dev
+kubectl scale deployment mitram-touroperator-frontend --replicas=0 -n mitram-dev
+kubectl scale deployment mitram-touroperator-backend --replicas=0 -n mitram-dev
+kubectl scale deployment mitramtourism-api-backend --replicas=0 -n mitram-dev
+kubectl scale deployment mitramtourism-backend --replicas=0 -n mitram-dev
+kubectl scale deployment nginx --replicas=0 -n mitram-dev
+kubectl scale deployment postgres --replicas=0 -n mitram-dev
+
+
+kubectl delete deployment extra-service -n mitram-dev
+kubectl delete deployment keycloak -n mitram-dev
+kubectl delete deployment letsencrypt -n mitram-dev
+kubectl delete deployment mitram-tourism-frontend  -n mitram-dev
+kubectl delete deployment mitram-touroperator-frontend -n mitram-dev
+kubectl delete deployment mitram-touroperator-backend -n mitram-dev
+kubectl delete deployment mitramtourism-api-backend -n mitram-dev
+kubectl delete deployment mitramtourism-backend -n mitram-dev
+kubectl delete deployment nginx -n mitram-dev
+kubectl delete deployment postgres -n mitram-dev
+kubectl delete deployment mitram-nginx -n mitram-dev
 To see all resources in that namespace:
 ===========================================
 kubectl get all -n mitram-dev
@@ -219,30 +253,7 @@ kubectl delete service nginx -n mitram-dev
 
 Reinstall pods again in minikube
 =================================
-delete pods and don't regenrate the pods again
-================================================
-kubectl scale deployment extra-service --replicas=0 -n mitram-dev
-kubectl scale deployment keycloak --replicas=0 -n mitram-dev
-kubectl scale deployment letsencrypt --replicas=0 -n mitram-dev
-kubectl scale deployment mitram-tourism-frontend  --replicas=0 -n mitram-dev
-kubectl scale deployment mitram-touroperator-frontend --replicas=0 -n mitram-dev
-kubectl scale deployment mitram-touroperator-backend --replicas=0 -n mitram-dev
-kubectl scale deployment mitramtourism-api-backend --replicas=0 -n mitram-dev
-kubectl scale deployment mitramtourism-backend --replicas=0 -n mitram-dev
-kubectl scale deployment nginx --replicas=0 -n mitram-dev
-kubectl scale deployment postgres --replicas=0 -n mitram-dev
 
-
-kubectl delete deployment extra-service -n mitram-dev
-kubectl delete deployment keycloak -n mitram-dev
-kubectl delete deployment letsencrypt -n mitram-dev
-kubectl delete deployment mitram-tourism-frontend  -n mitram-dev
-kubectl delete deployment mitram-touroperator-frontend -n mitram-dev
-kubectl delete deployment mitram-touroperator-backend -n mitram-dev
-kubectl delete deployment mitramtourism-api-backend -n mitram-dev
-kubectl delete deployment mitramtourism-backend -n mitram-dev
-kubectl delete deployment nginx -n mitram-dev
-kubectl delete deployment postgres -n mitram-dev
 Check if pods are running
 =============================
 kubectl get pods -w

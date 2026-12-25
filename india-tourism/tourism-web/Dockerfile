@@ -1,9 +1,11 @@
 # Stage 1: Build the React application
 FROM node:20-slim AS build
 # You MUST declare the ARG here
-ARG REACT_APP_SERVER_URI 
+ARG REACT_APP_SERVER_URI
+ARG REACT_APP_MITRAM_TOURISM_API_URI
 # Now it's available for the build command
 ENV REACT_APP_SERVER_URI=$REACT_APP_SERVER_URI
+ENV REACT_APP_MITRAM_TOURISM_API_URI=$REACT_APP_MITRAM_TOURISM_API_URI
 WORKDIR /app
 COPY package*.json ./
 #RUN npm install --legacy-peer-deps
