@@ -9,7 +9,7 @@ data:
   AUTH_KEYCLOAK_PASSWORD: IndiaTours2026@
   AUTH_KEYCLOAK_USERNAME: mitram-dev
   AUTH_PROVIDER_CERT_URL: https://www.googleapis.com/oauth2/v1/certs
-  AUTH_SERVER_URI: http://localhost:8080/realms/mitram-dev/protocol/openid-connect/token
+  AUTH_SERVER_URI: http://keycloak.mitram-dev.svc.cluster.local:8080/realms/mitram-dev/protocol/openid-connect/token
   AWS_ACCOUNT_ID: "157208622016"
   AWS_PRIMARY_REGION: ap-south-1
   BASE_APP_URI: http://localhost:8090/api
@@ -44,8 +44,8 @@ data:
   LOGIN_EMAIL_BODY: The login OTP from India Tours is
   MASTER_KEY: dd3cdbe83b2682727b8c72e2defd5787e08913d7ddb42e1d99d9fc458c5534b4
   MONGO_DB_URI: mongodb+srv://admin:admin@cluster0.ccld8bb.mongodb.net/toursdb?retryWrites=true&w=majority
-  OIDC_ENDPOINT_CERTS_URL: http://localhost:8080/realms/mitram-dev/protocol/openid-connect/certs
-  OIDC_ENDPOINT_JWKS_URL: http://localhost:8080/realms/mitram-dev/.well-known/openid-configuration
+  OIDC_ENDPOINT_JWKS_URL: http://keycloak.mitram-dev.svc.cluster.local:8080/realms/mitram-dev/.well-known/openid-configuration
+  OIDC_ENDPOINT_CERTS_URL: http://keycloak.mitram-dev.svc.cluster.local:8080/realms/mitram-dev/protocol/openid-connect/certs
   PORT: "3050"
   PROJECT_ID: toursforfun-457201
   SEARCH_HOTEL_URL: https://api.liteapi.travel/v3.0/hotels/rates

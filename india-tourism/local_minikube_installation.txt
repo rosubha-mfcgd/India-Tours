@@ -150,7 +150,7 @@ minikube image load mitramtourism-api-backend:latest
 minikube image load mitram-tourism-frontend:latest
 minikube image load mitram-touroperator-backend:latest
 minikube image load mitram-touroperator-frontend:latest
-minikube image load mitramtourism-api-backend:latest
+minikube image load mitramtourism-backend:latest
 
 
 delete pods and don't regenrate the pods again
@@ -193,6 +193,7 @@ kubectl logs -f keycloak-d5f784585-lnc57
 
 # View logs from a specific container in a multi-container pod
 kubectl logs <pod-name> -c <container-name>
+kubectl logs -n mitram-dev deployment/mitramtourism-api-backend --tail=100
 
 # View previous container logs (after restart/crash)
 kubectl logs <pod-name> --previous
