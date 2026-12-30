@@ -2,6 +2,8 @@ const express = require('express');
 const crypto = require('crypto');
 const querystring = require('querystring');
 const axios = require('axios');
+const apputil = require('./src/utils/appUtility');
+
 // Generate a 32-byte (256-bit) master key (store this securely in your .env file)
 
 const app = express();
@@ -14,7 +16,7 @@ const PORT = process.env.PORT || 3050;
 const masterKey = crypto.randomBytes(32);
 //Route for handling user registration and login
 const appRouter = require("./src/routers/hotelInfoRouters.js");
-
+const MASTER_KEY = Buffer.from(process.env.MASTER_KEY, 'hex');
 // Define a base route
 
   const corsOptions ={
@@ -50,23 +52,12 @@ app.get('/', (req, res) => {
 app.post('/api/encrypt',(req,res) =>{
   const {decodedValue, enc_algo} = req.body;
   try{
-    console.log('1. Save in API .env -> MASTER_KEY=' + masterKey.toString('hex'));
+   // console.log('1. Save in API .env -> MASTER_KEY=' + masterKey.toString('hex'));
+    
+    const encryptedKey = apputil.encrypt(decodedValue,MASTER_KEY,enc_algo);
+    console.log('encryptedKey found....',encryptedKey)
       // Always generate a unique 12-byte Initialization Vector (IV) per encryption
-      const iv = crypto.randomBytes(12);
-     // const ENC_MASTER_KEY = Buffer.from(process.env.MASTER_KEY, 'hex'); 
-      const cipher = crypto.createCipheriv(enc_algo, masterKey, iv);
-
-       let encrypted = Buffer.concat([
-    cipher.update(decodedValue, 'utf8'),
-    cipher.final(),
-  ]);
-      const authTag = cipher.getAuthTag();
-
-      // Pack [IV (12B) + AuthTag (16B) + Ciphertext] into one portable string
-
-      let encryptedKey = Buffer.concat([iv, authTag, encrypted]).toString('base64url');
-
-      res.status(200).send({"encrypted_Key":encryptedKey});
+       res.status(200).send({"encrypted_Key":encryptedKey});
   }
   catch(err){
      console.log(err.stack);
@@ -79,36 +70,32 @@ app.post('/api/encrypt',(req,res) =>{
 app.post('/api/decrypt',(req,res) =>{
   const {encryptedPayload,decr_algo} = req.body;
   try{
-     const DEC_MASTER_KEY = Buffer.from(process.env.MASTER_KEY, 'hex'); 
-    const [ivHex, authTagHex, encryptedText] = encryptedPayload.split(':');
-        const authTag = Buffer.from(authTagHex, 'hex');
     
-  const iv = Buffer.from(ivHex, 'hex');
-  
-    const decipher = crypto.createDecipheriv(decr_algo, DEC_MASTER_KEY, iv);
-    
-    // ✅ Must set the auth tag before calling final()
-    decipher.setAuthTag(authTag);
+    const decrypted_val = apputil.decrypt(encryptedPayload,MASTER_KEY,decr_algo);
+    // 11. Return decrypted value
+         return res.status(200).json({
+             decrypted_Key: decrypted_val
+         });
 
-    let decrypted = decipher.update(encryptedText, 'hex', 'utf8');
-    decrypted += decipher.final('utf8');
+    } catch (err) {
 
-      res.status(200).send({"decrypted_Key":decrypted});
-  }
-  catch(err){
-     console.log(err.stack);
-        res.status(400).send(
-                {"error":"Failed to decrypt"});
-  }
+        console.error('Decryption error:', err.message);
+
+        return res.status(400).json({
+            error: 'Failed to decrypt'
+        });
+    }
 });
 
 //This function generates the oAuth token for API calls
 app.post("/api/token", async(req,res) =>{
 //Comment out the Auth token generation from AWS Cognito 
-  //Implement the token generation from keycloak - free token generation
+let clientSecret_decrypted =  apputil.decrypt(process.env.AUTH_CLIENT_SECRET)
+//Implement the token generation from keycloak - free token generation
+
   let data = {
         client_id: process.env.AUTH_CLIENT_ID,
-        client_secret: process.env.AUTH_CLIENT_SECRET,
+        client_secret: clientSecret_decrypted,
         grant_type: process.env.GRANT_TYPE
     }
     
@@ -135,4 +122,17 @@ app.post("/api/token", async(req,res) =>{
 // Start the server
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}/`);
+});
+
+process.on("exit", (code) => {
+    console.log("Node.js exiting with code:", code);
+});
+
+process.on("uncaughtException", (err) => {
+    console.error("Uncaught exception:", err);
+    process.exitCode = 1;
+});
+
+process.on("unhandledRejection", (reason) => {
+    console.error("Unhandled rejection:", reason);
 });
