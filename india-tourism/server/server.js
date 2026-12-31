@@ -2,6 +2,7 @@ const express = require('express');
 const multer  = require('multer');
 const app = express();
 const querystring = require('querystring');
+const apputil = require('./src/utils/appUtility');
 
 const session = require('express-session');
 // 1. Configure where to save uploaded files (e.g., an 'uploads/' folder)
@@ -313,10 +314,12 @@ try{
 //This function generates the oAuth token for API calls
 app.post("/api/token", async(req,res) =>{
 //Comment out the Auth token generation from AWS Cognito 
+let clientSecret_decrypted =  apputil.decrypt(process.env.AUTH_CLIENT_SECRET,process.env.MASTER_KEY,
+  process.env.ENCRYPTION_ALGORITHM)
   //Implement the token generation from keycloak - free token generation
   let data = {
         client_id: process.env.AUTH_CLIENT_ID,
-        client_secret: process.env.AUTH_CLIENT_SECRET,
+        client_secret: clientSecret_decrypted,
         grant_type: process.env.GRANT_TYPE
     }
     
