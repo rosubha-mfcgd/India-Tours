@@ -90,7 +90,8 @@ app.post('/api/decrypt',(req,res) =>{
 //This function generates the oAuth token for API calls
 app.post("/api/token", async(req,res) =>{
 //Comment out the Auth token generation from AWS Cognito 
-let clientSecret_decrypted =  apputil.decrypt(process.env.AUTH_CLIENT_SECRET)
+let clientSecret_decrypted =  apputil.decrypt(process.env.AUTH_CLIENT_SECRET,MASTER_KEY,
+  process.env.ENCRYPTION_ALGORITHM)
 //Implement the token generation from keycloak - free token generation
 
   let data = {

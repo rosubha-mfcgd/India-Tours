@@ -137,3 +137,12 @@ Mon Dec 28 2026 17:45:05 GMT-0500 (Eastern Standard Time): AggregateError: conne
 Caused by: AggregateError [ECONNREFUSED]: 
     at internalConnectMultiple (node:net:1139:18)
     at afterConnectMultiple (node:net:1712:7)
+Wed Dec 30 2026 18:42:01 GMT-0500 (Eastern Standard Time): AxiosError: Request failed with status code 401
+    at settle (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\axios\dist\node\axios.cjs:2671:12)
+    at IncomingMessage.handleStreamEnd (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\axios\dist\node\axios.cjs:5033:11)
+    at IncomingMessage.emit (node:events:530:35)
+    at endReadableNT (node:internal/streams/readable:1698:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+    at Axios.request (C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\node_modules\axios\dist\node\axios.cjs:6991:43)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async C:\Users\royco\India-tourism-App\India-Tours\india-tourism\mitram-tourism-api\server.js:104:5

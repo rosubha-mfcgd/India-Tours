@@ -28,7 +28,8 @@ const searchHotelByGeoCodeAndAvailableDates = async (req,res,retries = 3, delay 
   console.log('request data...',req_data)
       // Load the exact same Master Key from your .env file
   
-    let hotel_api_key = apputil.decrypt(process.env.HOTEL_API_KEY,"aes-256-gcm")
+    let hotel_api_key = apputil.decrypt(process.env.HOTEL_API_KEY,process.env.MASTER_KEY,
+        process.env.ENCRYPTION_ALGORITHM)
     console.log('hotel_api_key...',hotel_api_key);
     console.log('data...',JSON.stringify(req_data))
     
