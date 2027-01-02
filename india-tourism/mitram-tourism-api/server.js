@@ -23,7 +23,7 @@ const MASTER_KEY = Buffer.from(process.env.MASTER_KEY, 'hex');
     credentials:true,  //access-control-allow-credentials:true
     methods: "GET, POST, PATCH, DELETE, PUT, OPTIONS",
     origin: ['http://mitramtourism.tk','http://mitramtourism.com',
-      'http://localhost:8080', 'http://localhost:8083',
+      'http://localhost:8080', 'http://localhost:8083','http://localhost:8084',
       'http://localhost','http://localhost:81',
       'http://localhost:8090',
       'https://accounts.google.com'] ,// Whitelist the domains you want to allow

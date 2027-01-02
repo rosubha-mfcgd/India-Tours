@@ -3,7 +3,11 @@ const multer  = require('multer');
 const app = express();
 const querystring = require('querystring');
 const apputil = require('./src/utils/appUtility');
-
+//Route for handling user registration and login
+const appRouter = require("./src/routers/appRouters");
+const hotelInfoRouters = require("./src/routers/hotelInfoRouters");
+const { checkAuthenticated } = require('./src/middlewares/auth');
+const {checkRequestAuthenticated} = require("./src/middlewares/userAuth");
 const session = require('express-session');
 // 1. Configure where to save uploaded files (e.g., an 'uploads/' folder)
 const storage = multer.memoryStorage(); // Stores file as a Buffer in memory
@@ -32,7 +36,7 @@ const bodyParser = require('body-parser');
 const { OAuth2Client } = require('google-auth-library');
 const { doSignup } = require('./src/controller/signup');
 const { doLogin } = require('./src/controller/loginuser');
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 8090;
 const GOOGLE_OAUTH_URL = process.env.GOOGLE_OAUTH_URL;
 const GOOGLE_CLIENT_ID = process.env.CLIENT_ID;
 const GOOGLE_CLIENT_SECRET = process.env.CLIENT_SECRET;
@@ -63,9 +67,10 @@ const GOOGLE_OAUTH_SCOPES = [
   const corsOptions ={
     credentials:true,  //access-control-allow-credentials:true
     methods: "GET, POST, PATCH, DELETE, PUT, OPTIONS",
-    origin: ['http://mitramtourism.tk','http://mitramtourism.com','http://localhost:8080', 'http://localhost:8083',
+    origin: ['http://mitramtourism.tk','http://mitramtourism.com','http://localhost:8080', 
+      'http://localhost:8083',,'http://localhost:8084',
       'http://localhost','http://localhost:81',
-      'http://localhost:8090',
+      'http://localhost:8090', 'http://localhost:8092',
       'https://accounts.google.com'] ,// Whitelist the domains you want to allow
       allowedHeaders: "Content-Type, Authorization",
     optionSuccessStatus:200,
@@ -77,6 +82,17 @@ const GOOGLE_OAUTH_SCOPES = [
 app.use(cors(corsOptions));
 
 app.use(express.json());
+
+app.get("/api/health", (req, res) => {
+    console.log("Health API called");
+
+    return res.status(200).json({
+        status: "UP",
+        message: "Node.js API running successfully",
+        port: PORT
+    });
+});
+
 
 app.use(session({secret:'xcfsaqarpl',// A secret used to sign the session ID cookie
   resave: false ,// Don't save session if unmodified
@@ -92,11 +108,7 @@ const options = {
 
 app.use(passport.initialize());
 
-//Route for handling user registration and login
-const appRouter = require("./src/routers/appRouters.js");
-const hotelInfoRouters = require("./src/routers/hotelInfoRouters.js");
-const { checkAuthenticated } = require('./src/middlewares/auth.js');
-const {checkRequestAuthenticated} = require("./src/middlewares/userAuth.js")
+
 const stripe = require('stripe')(process.env.STRIPE_PAYMENT_SECRET_KEY);
 //code for using implemented routes
 app.use("/api", appRouter);
@@ -313,9 +325,17 @@ try{
 
 //This function generates the oAuth token for API calls
 app.post("/api/token", async(req,res) =>{
+
+  try{
 //Comment out the Auth token generation from AWS Cognito 
+console.log('AUTH_CLIENT_SECRET...',process.env.AUTH_CLIENT_SECRET)
+console.log('MASTER_KEY...',process.env.MASTER_KEY)
+console.log('ENCRYPTION_ALGORITHM...',process.env.ENCRYPTION_ALGORITHM)
+
 let clientSecret_decrypted =  apputil.decrypt(process.env.AUTH_CLIENT_SECRET,process.env.MASTER_KEY,
   process.env.ENCRYPTION_ALGORITHM)
+
+  //console.log('clientSecret_decrypted....',clientSecret_decrypted)
   //Implement the token generation from keycloak - free token generation
   let data = {
         client_id: process.env.AUTH_CLIENT_ID,
@@ -323,9 +343,10 @@ let clientSecret_decrypted =  apputil.decrypt(process.env.AUTH_CLIENT_SECRET,pro
         grant_type: process.env.GRANT_TYPE
     }
     
-  try{
+  console.log('data.....',data)
     console.log('generating keycloak token....');
-    await axios.post(process.env.AUTH_SERVER_URI,querystring.stringify(data),
+    await axios.post(process.env.AUTH_SERVER_URI,
+      querystring.stringify(data),
     {
           headers:{
             'Content-Type': 'application/x-www-form-urlencoded',
@@ -340,6 +361,10 @@ let clientSecret_decrypted =  apputil.decrypt(process.env.AUTH_CLIENT_SECRET,pro
         {
           logNginx(err.stack)
           console.log(err.stack);
+          console.error("Status:", err.response?.status);
+          console.error("Keycloak Response:", err.response?.data);
+          console.error("Client ID configured:", Boolean(data.client_id));
+          //console.error("Client Secret configured:", Boolean(data.client_secret));
           res.status(404).send("errormessage: cannot find auth keycloak token ");
         }
 });
@@ -608,8 +633,8 @@ app.post('/api/stripe-webhook', express.raw({type: 'application/json'}), (req, r
   res.status(200).json({ received: true });
 })
 
+
 // Define routes and middleware
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
-

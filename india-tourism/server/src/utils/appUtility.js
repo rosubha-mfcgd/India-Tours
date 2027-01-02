@@ -131,7 +131,7 @@ try{
     ]);
 
     result =  decrypted.toString('utf8');
-    console.log('decrypted value is...',result)
+    //console.log('decrypted value is...',result)
   }catch (error) {
         console.error('decryption failed:', error.stack);
     }
